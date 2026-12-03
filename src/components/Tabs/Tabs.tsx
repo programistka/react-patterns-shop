@@ -1,5 +1,5 @@
 import { useId, useState, type ReactNode } from 'react'
-import { TabsContext } from './TabsContext'
+import { TabsContext, getPanelId, getTabId, useTabsContext } from './TabsContext'
 
 type RootProps = {
   defaultValue: string
@@ -14,5 +14,69 @@ export function Root({ defaultValue, children }: RootProps) {
     <TabsContext value={{ activeValue, setActiveValue, baseId }}>
       <div className="tabs">{children}</div>
     </TabsContext>
+  )
+}
+
+type ListProps = {
+  label: string
+  children: ReactNode
+}
+
+export function List({ label, children }: ListProps) {
+  useTabsContext('Tabs.List')
+
+  return (
+    <div role="tablist" aria-label={label} className="tab-list">
+      {children}
+    </div>
+  )
+}
+
+type TabProps = {
+  value: string
+  disabled?: boolean
+  children: ReactNode
+}
+
+export function Tab({ value, disabled = false, children }: TabProps) {
+  const { activeValue, setActiveValue, baseId } = useTabsContext('Tabs.Tab')
+  const isSelected = value === activeValue
+
+  return (
+    <button
+      type="button"
+      role="tab"
+      id={getTabId(baseId, value)}
+      aria-selected={isSelected}
+      aria-controls={getPanelId(baseId, value)}
+      tabIndex={isSelected ? 0 : -1}
+      disabled={disabled}
+      className="tab"
+      onClick={() => setActiveValue(value)}
+    >
+      {children}
+    </button>
+  )
+}
+
+type PanelProps = {
+  value: string
+  children: ReactNode
+}
+
+export function Panel({ value, children }: PanelProps) {
+  const { activeValue, baseId } = useTabsContext('Tabs.Panel')
+
+  return (
+    <div
+      role="tabpanel"
+      id={getPanelId(baseId, value)}
+      aria-labelledby={getTabId(baseId, value)}
+      hidden={value !== activeValue}
+      tabIndex={0}
+      className="tab-panel"
+    >
+      {children}
+    </div>
   )
 }
