@@ -1,5 +1,5 @@
 import type { Product } from '../data/product'
-import { ConfigTabs } from './ConfigTabs'
+import * as Tabs from './Tabs/Tabs'
 
 type ProductPageProps = {
   product: Product
@@ -11,42 +11,40 @@ export function ProductPage({ product }: ProductPageProps) {
       <h1>{product.name}</h1>
       <p className="price">{product.price} zł</p>
 
-      <ConfigTabs
-        items={[
-          {
-            id: 'description',
-            label: 'Description',
-            content: <p>{product.description}</p>,
-          },
-          {
-            id: 'specs',
-            label: 'Specifications',
-            content: (
-              <dl>
-                {Object.entries(product.specs).map(([name, value]) => (
-                  <div key={name}>
-                    <dt>{name}</dt>
-                    <dd>{value}</dd>
-                  </div>
-                ))}
-              </dl>
-            ),
-          },
-          {
-            id: 'reviews',
-            label: 'Reviews',
-            content: (
-              <ul>
-                {product.reviews.map((review) => (
-                  <li key={review.id}>
-                    <strong>{review.author}</strong> ({review.rating}/5): {review.text}
-                  </li>
-                ))}
-              </ul>
-            ),
-          },
-        ]}
-      />
+      <Tabs.Root defaultValue="description">
+        <Tabs.List label="Product details">
+          <Tabs.Tab value="description">Description</Tabs.Tab>
+          <Tabs.Tab value="specs">Specifications</Tabs.Tab>
+          <Tabs.Tab value="reviews">
+            Reviews <span className="badge">{product.reviews.length}</span>
+          </Tabs.Tab>
+        </Tabs.List>
+
+        <Tabs.Panel value="description">
+          <p>{product.description}</p>
+        </Tabs.Panel>
+
+        <Tabs.Panel value="specs">
+          <dl>
+            {Object.entries(product.specs).map(([name, value]) => (
+              <div key={name}>
+                <dt>{name}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </Tabs.Panel>
+
+        <Tabs.Panel value="reviews">
+          <ul>
+            {product.reviews.map((review) => (
+              <li key={review.id}>
+                <strong>{review.author}</strong> ({review.rating}/5): {review.text}
+              </li>
+            ))}
+          </ul>
+        </Tabs.Panel>
+      </Tabs.Root>
     </main>
   )
 }

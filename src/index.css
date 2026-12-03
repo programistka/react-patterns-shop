@@ -34,7 +34,6 @@ body {
   cursor: pointer;
 }
 
-.tab[aria-pressed='true'],
 .tab[aria-selected='true'] {
   border-bottom-color: #2a4876;
   font-weight: 600;
