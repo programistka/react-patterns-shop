@@ -7,7 +7,8 @@ Every post has its own branch. The `main` branch is the starting point: a small 
 | Post | Branch |
 | --- | --- |
 | [Wzorce projektowe w React: wstęp do serii](https://programistka.com/wzorce-projektowe-w-react-wstep/) | `main` |
-| Compound components | `compound-components` |
+| [Compound components](https://programistka.com/wzorce-projektowe-w-react-compound-components/) | `compound-components` |
+| Headless komponenty i custom hooki | `headless-hooks` |
 
 ## Running
 
@@ -26,3 +27,14 @@ pnpm test
 5. `Add keyboard navigation to Tabs`: arrow keys, Home and End, following the WAI-ARIA APG Tabs pattern.
 6. `Use compound Tabs on the product page`: the product page switches to the new API and `ConfigTabs` is removed.
 7. `Add Tabs tests`: Vitest and React Testing Library.
+
+## Headless hooks, commit by commit
+
+The `headless-hooks` branch starts from `compound-components`.
+
+1. `Add cart and QuantityStepper with a compact variant`: the starting point, one component with two layouts chosen by a `variant` prop.
+2. `Extract quantity logic into useQuantity`: a custom hook with the value, clamping and the typed draft.
+3. `Add spinbutton semantics and keyboard support`: `role="spinbutton"`, `aria-value*` attributes, arrow keys, Home and End, following the WAI-ARIA APG Spinbutton pattern.
+4. `Return element props from useQuantity`: the hook returns ready-made props for the label, the input and both buttons.
+5. `Replace QuantityStepper with product and cart views`: two components with different markup built on the same hook.
+6. `Add useQuantity and quantity view tests`: `renderHook` for the hook, React Testing Library for both views.
