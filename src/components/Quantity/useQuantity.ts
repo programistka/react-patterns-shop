@@ -1,4 +1,4 @@
-import { useState, type KeyboardEvent } from 'react'
+import { useId, useState, type ComponentProps, type KeyboardEvent } from 'react'
 
 type UseQuantityOptions = {
   value: number
@@ -7,7 +7,20 @@ type UseQuantityOptions = {
   max?: number
 }
 
-export function useQuantity({ value, onChange, min = 1, max = 10 }: UseQuantityOptions) {
+type UseQuantityResult = {
+  labelProps: ComponentProps<'label'>
+  inputProps: ComponentProps<'input'>
+  decrementButtonProps: ComponentProps<'button'>
+  incrementButtonProps: ComponentProps<'button'>
+}
+
+export function useQuantity({
+  value,
+  onChange,
+  min = 1,
+  max = 10,
+}: UseQuantityOptions): UseQuantityResult {
+  const inputId = useId()
   const [draft, setDraft] = useState<string | null>(null)
 
   function currentValue() {
@@ -57,16 +70,34 @@ export function useQuantity({ value, onChange, min = 1, max = 10 }: UseQuantityO
   }
 
   return {
-    value,
-    min,
-    max,
-    inputValue: draft ?? String(value),
-    canDecrement: value > min,
-    canIncrement: value < max,
-    decrement,
-    increment,
-    changeDraft: setDraft,
-    commitDraft,
-    handleKeyDown,
+    labelProps: { htmlFor: inputId },
+    inputProps: {
+      id: inputId,
+      type: 'text',
+      role: 'spinbutton',
+      inputMode: 'numeric',
+      autoComplete: 'off',
+      'aria-valuenow': value,
+      'aria-valuemin': min,
+      'aria-valuemax': max,
+      value: draft ?? String(value),
+      onChange: (event) => setDraft(event.target.value),
+      onBlur: commitDraft,
+      onKeyDown: handleKeyDown,
+    },
+    decrementButtonProps: {
+      type: 'button',
+      tabIndex: -1,
+      'aria-label': 'Decrease quantity',
+      disabled: value <= min,
+      onClick: decrement,
+    },
+    incrementButtonProps: {
+      type: 'button',
+      tabIndex: -1,
+      'aria-label': 'Increase quantity',
+      disabled: value >= max,
+      onClick: increment,
+    },
   }
 }

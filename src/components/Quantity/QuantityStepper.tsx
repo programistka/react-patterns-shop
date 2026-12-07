@@ -1,4 +1,3 @@
-import { useId } from 'react'
 import { useQuantity } from './useQuantity'
 
 type QuantityStepperProps = {
@@ -18,43 +17,21 @@ export function QuantityStepper({
   max = 10,
   variant = 'default',
 }: QuantityStepperProps) {
-  const inputId = useId()
-  const quantity = useQuantity({ value, onChange, min, max })
+  const { labelProps, inputProps, decrementButtonProps, incrementButtonProps } = useQuantity({
+    value,
+    onChange,
+    min,
+    max,
+  })
 
   if (variant === 'compact') {
     return (
       <div className="quantity-compact">
-        <button
-          type="button"
-          className="quantity-compact-button"
-          tabIndex={-1}
-          aria-label="Decrease quantity"
-          disabled={!quantity.canDecrement}
-          onClick={quantity.decrement}
-        >
+        <button {...decrementButtonProps} className="quantity-compact-button">
           −
         </button>
-        <input
-          className="quantity-compact-input"
-          aria-label={label}
-          role="spinbutton"
-          inputMode="numeric"
-          aria-valuenow={quantity.value}
-          aria-valuemin={quantity.min}
-          aria-valuemax={quantity.max}
-          value={quantity.inputValue}
-          onChange={(event) => quantity.changeDraft(event.target.value)}
-          onBlur={quantity.commitDraft}
-          onKeyDown={quantity.handleKeyDown}
-        />
-        <button
-          type="button"
-          className="quantity-compact-button"
-          tabIndex={-1}
-          aria-label="Increase quantity"
-          disabled={!quantity.canIncrement}
-          onClick={quantity.increment}
-        >
+        <input {...inputProps} className="quantity-compact-input" aria-label={label} />
+        <button {...incrementButtonProps} className="quantity-compact-button">
           +
         </button>
       </div>
@@ -63,39 +40,13 @@ export function QuantityStepper({
 
   return (
     <div className="quantity">
-      <label htmlFor={inputId}>{label}</label>
+      <label {...labelProps}>{label}</label>
       <div className="quantity-controls">
-        <button
-          type="button"
-          className="quantity-button"
-          tabIndex={-1}
-          aria-label="Decrease quantity"
-          disabled={!quantity.canDecrement}
-          onClick={quantity.decrement}
-        >
+        <button {...decrementButtonProps} className="quantity-button">
           −
         </button>
-        <input
-          id={inputId}
-          className="quantity-input"
-          role="spinbutton"
-          inputMode="numeric"
-          aria-valuenow={quantity.value}
-          aria-valuemin={quantity.min}
-          aria-valuemax={quantity.max}
-          value={quantity.inputValue}
-          onChange={(event) => quantity.changeDraft(event.target.value)}
-          onBlur={quantity.commitDraft}
-          onKeyDown={quantity.handleKeyDown}
-        />
-        <button
-          type="button"
-          className="quantity-button"
-          tabIndex={-1}
-          aria-label="Increase quantity"
-          disabled={!quantity.canIncrement}
-          onClick={quantity.increment}
-        >
+        <input {...inputProps} className="quantity-input" />
+        <button {...incrementButtonProps} className="quantity-button">
           +
         </button>
       </div>
