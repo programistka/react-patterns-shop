@@ -8,7 +8,7 @@ body {
   margin: 0;
 }
 
-.product {
+.shop {
   max-width: 640px;
   margin: 2rem auto;
   padding: 0 1rem;
@@ -56,4 +56,116 @@ body {
   background: #2a4876;
   color: #fff;
   font-size: 0.75rem;
+}
+
+.buy {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.quantity label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+.quantity-controls {
+  display: flex;
+}
+
+.quantity-button {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid #b8b8b2;
+  background: #fff;
+  font: inherit;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.quantity-input {
+  width: 3rem;
+  height: 2.5rem;
+  box-sizing: border-box;
+  border: 1px solid #b8b8b2;
+  border-inline: none;
+  font: inherit;
+  text-align: center;
+}
+
+.quantity-hint {
+  margin: 0.25rem 0 0;
+  color: #616e7c;
+  font-size: 0.875rem;
+}
+
+.add-to-cart {
+  height: 2.5rem;
+  margin-bottom: 1.5rem;
+  padding: 0 1.25rem;
+  border: none;
+  border-radius: 4px;
+  background: #2a4876;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cart {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 2px solid #d4d4d0;
+}
+
+.cart-lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cart-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.quantity-compact {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #b8b8b2;
+  border-radius: 999px;
+}
+
+.quantity-compact-button {
+  width: 1.75rem;
+  height: 1.75rem;
+  border: none;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.quantity-compact-input {
+  width: 2rem;
+  border: none;
+  background: none;
+  font: inherit;
+  text-align: center;
+}
+
+.quantity-button:disabled,
+.quantity-compact-button:disabled {
+  color: #b8b8b2;
+  cursor: default;
+}
+
+.quantity-input:focus-visible,
+.quantity-compact-input:focus-visible,
+.add-to-cart:focus-visible {
+  outline: 2px solid #2a4876;
+  outline-offset: 2px;
 }

@@ -6,14 +6,17 @@ export type Review = {
 }
 
 export type Product = {
+  id: string
   name: string
   price: number
   description: string
   specs: Record<string, string>
   reviews: Review[]
+  maxPerOrder: number
 }
 
 export const kettle: Product = {
+  id: 'kettle',
   name: 'Gooseneck kettle',
   price: 189,
   description:
@@ -28,4 +31,5 @@ export const kettle: Product = {
     { id: 'r1', author: 'Anna', rating: 5, text: 'Precise pour, nice weight.' },
     { id: 'r2', author: 'Tomek', rating: 4, text: 'Handle gets warm after a few minutes.' },
   ],
+  maxPerOrder: 5,
 }
