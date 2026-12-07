@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { Product } from '../data/product'
-import { QuantityStepper } from './Quantity/QuantityStepper'
+import { ProductQuantity } from './Quantity/ProductQuantity'
 import * as Tabs from './Tabs/Tabs'
 
 type ProductPageProps = {
@@ -17,12 +17,7 @@ export function ProductPage({ product, onAddToCart }: ProductPageProps) {
       <p className="price">{product.price} zł</p>
 
       <div className="buy">
-        <QuantityStepper
-          label="Quantity"
-          value={quantity}
-          max={product.maxPerOrder}
-          onChange={setQuantity}
-        />
+        <ProductQuantity value={quantity} max={product.maxPerOrder} onChange={setQuantity} />
         <button type="button" className="add-to-cart" onClick={() => onAddToCart(quantity)}>
           Add to cart
         </button>

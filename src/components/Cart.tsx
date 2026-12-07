@@ -1,5 +1,5 @@
 import type { CartLine } from '../data/cart'
-import { QuantityStepper } from './Quantity/QuantityStepper'
+import { CartQuantity } from './Quantity/CartQuantity'
 
 type CartProps = {
   lines: CartLine[]
@@ -17,9 +17,8 @@ export function Cart({ lines, onQuantityChange }: CartProps) {
           {lines.map(({ product, quantity }) => (
             <li key={product.id} className="cart-line">
               <span>{product.name}</span>
-              <QuantityStepper
-                variant="compact"
-                label={`Quantity of ${product.name}`}
+              <CartQuantity
+                productName={product.name}
                 value={quantity}
                 max={product.maxPerOrder}
                 onChange={(next) => onQuantityChange(product.id, next)}
