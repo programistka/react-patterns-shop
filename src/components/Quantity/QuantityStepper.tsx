@@ -1,4 +1,5 @@
-import { useId, useState } from 'react'
+import { useId } from 'react'
+import { useQuantity } from './useQuantity'
 
 type QuantityStepperProps = {
   label: string
@@ -18,18 +19,7 @@ export function QuantityStepper({
   variant = 'default',
 }: QuantityStepperProps) {
   const inputId = useId()
-  const [draft, setDraft] = useState<string | null>(null)
-
-  function setValue(next: number) {
-    setDraft(null)
-    onChange(Math.min(max, Math.max(min, next)))
-  }
-
-  function commitDraft() {
-    if (draft === null) return
-    const parsed = Number.parseInt(draft, 10)
-    setValue(Number.isNaN(parsed) ? value : parsed)
-  }
+  const quantity = useQuantity({ value, onChange, min, max })
 
   if (variant === 'compact') {
     return (
@@ -38,8 +28,8 @@ export function QuantityStepper({
           type="button"
           className="quantity-compact-button"
           aria-label="Decrease quantity"
-          disabled={value <= min}
-          onClick={() => setValue(value - 1)}
+          disabled={!quantity.canDecrement}
+          onClick={quantity.decrement}
         >
           −
         </button>
@@ -47,16 +37,16 @@ export function QuantityStepper({
           className="quantity-compact-input"
           aria-label={label}
           inputMode="numeric"
-          value={draft ?? String(value)}
-          onChange={(event) => setDraft(event.target.value)}
-          onBlur={commitDraft}
+          value={quantity.inputValue}
+          onChange={(event) => quantity.changeDraft(event.target.value)}
+          onBlur={quantity.commitDraft}
         />
         <button
           type="button"
           className="quantity-compact-button"
           aria-label="Increase quantity"
-          disabled={value >= max}
-          onClick={() => setValue(value + 1)}
+          disabled={!quantity.canIncrement}
+          onClick={quantity.increment}
         >
           +
         </button>
@@ -72,8 +62,8 @@ export function QuantityStepper({
           type="button"
           className="quantity-button"
           aria-label="Decrease quantity"
-          disabled={value <= min}
-          onClick={() => setValue(value - 1)}
+          disabled={!quantity.canDecrement}
+          onClick={quantity.decrement}
         >
           −
         </button>
@@ -81,16 +71,16 @@ export function QuantityStepper({
           id={inputId}
           className="quantity-input"
           inputMode="numeric"
-          value={draft ?? String(value)}
-          onChange={(event) => setDraft(event.target.value)}
-          onBlur={commitDraft}
+          value={quantity.inputValue}
+          onChange={(event) => quantity.changeDraft(event.target.value)}
+          onBlur={quantity.commitDraft}
         />
         <button
           type="button"
           className="quantity-button"
           aria-label="Increase quantity"
-          disabled={value >= max}
-          onClick={() => setValue(value + 1)}
+          disabled={!quantity.canIncrement}
+          onClick={quantity.increment}
         >
           +
         </button>
