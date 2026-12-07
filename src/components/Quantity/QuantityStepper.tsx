@@ -27,6 +27,7 @@ export function QuantityStepper({
         <button
           type="button"
           className="quantity-compact-button"
+          tabIndex={-1}
           aria-label="Decrease quantity"
           disabled={!quantity.canDecrement}
           onClick={quantity.decrement}
@@ -36,14 +37,20 @@ export function QuantityStepper({
         <input
           className="quantity-compact-input"
           aria-label={label}
+          role="spinbutton"
           inputMode="numeric"
+          aria-valuenow={quantity.value}
+          aria-valuemin={quantity.min}
+          aria-valuemax={quantity.max}
           value={quantity.inputValue}
           onChange={(event) => quantity.changeDraft(event.target.value)}
           onBlur={quantity.commitDraft}
+          onKeyDown={quantity.handleKeyDown}
         />
         <button
           type="button"
           className="quantity-compact-button"
+          tabIndex={-1}
           aria-label="Increase quantity"
           disabled={!quantity.canIncrement}
           onClick={quantity.increment}
@@ -61,6 +68,7 @@ export function QuantityStepper({
         <button
           type="button"
           className="quantity-button"
+          tabIndex={-1}
           aria-label="Decrease quantity"
           disabled={!quantity.canDecrement}
           onClick={quantity.decrement}
@@ -70,14 +78,20 @@ export function QuantityStepper({
         <input
           id={inputId}
           className="quantity-input"
+          role="spinbutton"
           inputMode="numeric"
+          aria-valuenow={quantity.value}
+          aria-valuemin={quantity.min}
+          aria-valuemax={quantity.max}
           value={quantity.inputValue}
           onChange={(event) => quantity.changeDraft(event.target.value)}
           onBlur={quantity.commitDraft}
+          onKeyDown={quantity.handleKeyDown}
         />
         <button
           type="button"
           className="quantity-button"
+          tabIndex={-1}
           aria-label="Increase quantity"
           disabled={!quantity.canIncrement}
           onClick={quantity.increment}

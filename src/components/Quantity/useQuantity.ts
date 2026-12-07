@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type KeyboardEvent } from 'react'
 
 type UseQuantityOptions = {
   value: number
@@ -33,7 +33,33 @@ export function useQuantity({ value, onChange, min = 1, max = 10 }: UseQuantityO
     if (draft !== null) setValue(currentValue())
   }
 
+  function handleKeyDown(event: KeyboardEvent<HTMLInputElement>) {
+    switch (event.key) {
+      case 'ArrowUp':
+        increment()
+        break
+      case 'ArrowDown':
+        decrement()
+        break
+      case 'Home':
+        setValue(min)
+        break
+      case 'End':
+        setValue(max)
+        break
+      case 'Enter':
+        commitDraft()
+        return
+      default:
+        return
+    }
+    event.preventDefault()
+  }
+
   return {
+    value,
+    min,
+    max,
     inputValue: draft ?? String(value),
     canDecrement: value > min,
     canIncrement: value < max,
@@ -41,5 +67,6 @@ export function useQuantity({ value, onChange, min = 1, max = 10 }: UseQuantityO
     increment,
     changeDraft: setDraft,
     commitDraft,
+    handleKeyDown,
   }
 }
