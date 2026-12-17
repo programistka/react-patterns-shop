@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import type { FormEvent } from 'react'
 import type { Product } from '../data/product'
 import { ProductQuantity } from './Quantity/ProductQuantity'
 import * as Tabs from './Tabs/Tabs'
@@ -9,19 +9,23 @@ type ProductPageProps = {
 }
 
 export function ProductPage({ product, onAddToCart }: ProductPageProps) {
-  const [quantity, setQuantity] = useState(1)
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const formData = new FormData(event.currentTarget)
+    onAddToCart(Number(formData.get('quantity')))
+  }
 
   return (
     <main className="product">
       <h1>{product.name}</h1>
       <p className="price">{product.price} zł</p>
 
-      <div className="buy">
-        <ProductQuantity value={quantity} max={product.maxPerOrder} onChange={setQuantity} />
-        <button type="button" className="add-to-cart" onClick={() => onAddToCart(quantity)}>
+      <form className="buy" onSubmit={handleSubmit}>
+        <ProductQuantity name="quantity" defaultValue={1} max={product.maxPerOrder} />
+        <button type="submit" className="add-to-cart">
           Add to cart
         </button>
-      </div>
+      </form>
 
       <Tabs.Root defaultValue="description">
         <Tabs.List label="Product details">
