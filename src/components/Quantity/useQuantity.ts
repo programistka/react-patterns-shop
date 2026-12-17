@@ -28,6 +28,7 @@ export function useQuantity({
     value: valueProp,
     defaultValue: clamp(defaultValue ?? min),
     onChange,
+    debugName: 'useQuantity',
   })
   const [draft, setDraft] = useState<string | null>(null)
 
