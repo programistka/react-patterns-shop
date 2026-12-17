@@ -1,4 +1,5 @@
 import { useId, useState, type ComponentProps, type KeyboardEvent } from 'react'
+import { useControllableState } from '../../hooks/useControllableState'
 
 type UseQuantityOptions = {
   value?: number
@@ -23,9 +24,11 @@ export function useQuantity({
   max = 10,
 }: UseQuantityOptions): UseQuantityResult {
   const inputId = useId()
-  const [internalValue, setInternalValue] = useState(clamp(defaultValue ?? min))
-  const isControlled = valueProp !== undefined
-  const value = isControlled ? valueProp : internalValue
+  const [value, setValue] = useControllableState({
+    value: valueProp,
+    defaultValue: clamp(defaultValue ?? min),
+    onChange,
+  })
   const [draft, setDraft] = useState<string | null>(null)
 
   function currentValue() {
@@ -38,23 +41,21 @@ export function useQuantity({
     return Math.min(max, Math.max(min, next))
   }
 
-  function setValue(next: number) {
-    const clamped = clamp(next)
+  function changeValue(next: number) {
     setDraft(null)
-    if (!isControlled) setInternalValue(clamped)
-    onChange?.(clamped)
+    setValue(clamp(next))
   }
 
   function increment() {
-    setValue(currentValue() + 1)
+    changeValue(currentValue() + 1)
   }
 
   function decrement() {
-    setValue(currentValue() - 1)
+    changeValue(currentValue() - 1)
   }
 
   function commitDraft() {
-    if (draft !== null) setValue(currentValue())
+    if (draft !== null) changeValue(currentValue())
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLInputElement>) {
@@ -66,10 +67,10 @@ export function useQuantity({
         decrement()
         break
       case 'Home':
-        setValue(min)
+        changeValue(min)
         break
       case 'End':
-        setValue(max)
+        changeValue(max)
         break
       case 'Enter':
         commitDraft()
