@@ -8,7 +8,8 @@ Every post has its own branch. The `main` branch is the starting point: a small 
 | --- | --- |
 | [Wzorce projektowe w React: wstęp do serii](https://programistka.com/wzorce-projektowe-w-react-wstep/) | `main` |
 | [Compound components](https://programistka.com/wzorce-projektowe-w-react-compound-components/) | `compound-components` |
-| Headless komponenty i custom hooki | `headless-hooks` |
+| [Headless komponenty i custom hooki](https://programistka.com/wzorce-projektowe-w-react-headless-komponenty-i-custom-hooki/) | `headless-hooks` |
+| Komponent kontrolowany i niekontrolowany | `controlled-uncontrolled` |
 
 ## Running
 
@@ -38,3 +39,13 @@ The `headless-hooks` branch starts from `compound-components`.
 4. `Return element props from useQuantity`: the hook returns ready-made props for the label, the input and both buttons.
 5. `Replace QuantityStepper with product and cart views`: two components with different markup built on the same hook.
 6. `Add useQuantity and quantity view tests`: `renderHook` for the hook, React Testing Library for both views.
+
+## Controlled and uncontrolled, commit by commit
+
+The `controlled-uncontrolled` branch starts from `headless-hooks`.
+
+1. `Support uncontrolled mode in useQuantity`: the hook accepts `value` or `defaultValue` and keeps its own state when `value` is undefined.
+2. `Extract useControllableState`: the controlled/uncontrolled logic moves to a small reusable hook.
+3. `Use uncontrolled quantity in a product form`: the product page drops its `useState` and reads the quantity from `FormData`.
+4. `Warn when switching between controlled and uncontrolled`: a development-only warning, as React does for inputs.
+5. `Add controllable state and product form tests`: both modes, the warning and the product form.
