@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { useState } from 'react'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { CartQuantity } from './CartQuantity'
 import { ProductQuantity } from './ProductQuantity'
 
@@ -68,6 +68,28 @@ describe('ProductQuantity', () => {
     await user.type(input, 'abc{Enter}')
 
     expect(input).toHaveValue('1')
+  })
+})
+
+describe('ProductQuantity without value', () => {
+  it('keeps its own state and reports changes', async () => {
+    const user = userEvent.setup()
+    const onChange = vi.fn()
+    render(<ProductQuantity defaultValue={2} onChange={onChange} max={5} />)
+
+    await user.click(screen.getByRole('button', { name: 'Increase quantity' }))
+
+    expect(screen.getByRole('spinbutton', { name: 'Quantity' })).toHaveValue('3')
+    expect(onChange).toHaveBeenCalledWith(3)
+  })
+
+  it('clamps defaultValue to the allowed range', () => {
+    render(<ProductQuantity defaultValue={20} max={5} />)
+
+    expect(screen.getByRole('spinbutton', { name: 'Quantity' })).toHaveAttribute(
+      'aria-valuenow',
+      '5',
+    )
   })
 })
 
