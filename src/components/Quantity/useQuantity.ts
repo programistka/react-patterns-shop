@@ -1,8 +1,9 @@
 import { useId, useState, type ComponentProps, type KeyboardEvent } from 'react'
 
 type UseQuantityOptions = {
-  value: number
-  onChange: (value: number) => void
+  value?: number
+  defaultValue?: number
+  onChange?: (value: number) => void
   min?: number
   max?: number
 }
@@ -15,12 +16,16 @@ type UseQuantityResult = {
 }
 
 export function useQuantity({
-  value,
+  value: valueProp,
+  defaultValue,
   onChange,
   min = 1,
   max = 10,
 }: UseQuantityOptions): UseQuantityResult {
   const inputId = useId()
+  const [internalValue, setInternalValue] = useState(clamp(defaultValue ?? min))
+  const isControlled = valueProp !== undefined
+  const value = isControlled ? valueProp : internalValue
   const [draft, setDraft] = useState<string | null>(null)
 
   function currentValue() {
@@ -29,9 +34,15 @@ export function useQuantity({
     return Number.isNaN(parsed) ? value : parsed
   }
 
+  function clamp(next: number) {
+    return Math.min(max, Math.max(min, next))
+  }
+
   function setValue(next: number) {
+    const clamped = clamp(next)
     setDraft(null)
-    onChange(Math.min(max, Math.max(min, next)))
+    if (!isControlled) setInternalValue(clamped)
+    onChange?.(clamped)
   }
 
   function increment() {
